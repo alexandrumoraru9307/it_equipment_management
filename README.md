@@ -121,7 +121,7 @@ Supplier: Dell Computers
 
 ### Warranty Notification Process
 
-1. Cron job runs daily (02:00 AM)
+1. Cron job runs every minute
 2. Checks all equipment with warranty expiring in 30 days
 3. Sends notification email to supplier/IT manager
 4. Marks notification as sent to avoid duplicates
