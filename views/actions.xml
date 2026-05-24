@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_equipment" model="ir.actions.act_window">
+            <field name="name">Equipment</field>
+            <field name="res_model">equipment.equipment</field>
+            <field name="view_mode">list,form</field>
+            <field name="views">[(False, 'list'), (ref('view_equipment_form'), 'form')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new equipment record
+                </p>
+            </field>
+        </record>
+
+        <record id="action_equipment_category" model="ir.actions.act_window">
+            <field name="name">Equipment Categories</field>
+            <field name="res_model">equipment.category</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new equipment category
+                </p>
+            </field>
+        </record>
+
+        <record id="action_equipment_assignment" model="ir.actions.act_window">
+            <field name="name">Equipment Assignments</field>
+            <field name="res_model">equipment.assignment</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create a new equipment assignment
+                </p>
+            </field>
+        </record>
+
+        <record id="action_equipment_dashboard" model="ir.actions.act_window">
+            <field name="name">Equipment Dashboard</field>
+            <field name="res_model">equipment.equipment</field>
+            <field name="view_mode">graph,form</field>
+            <field name="help" type="html">
+                <p>Equipment management dashboard</p>
+            </field>
+        </record>
+
+        <record id="action_equipment_status_summary" model="ir.actions.act_window">
+            <field name="name">Equipment by Status</field>
+            <field name="res_model">equipment.equipment</field>
+            <field name="view_mode">graph,list</field>
+            <field name="views">[(False, 'graph')]</field>
+            <field name="help" type="html">
+                <p>Visual representation of equipment by status</p>
+            </field>
+        </record>
+
+        <record id="action_equipment_value_summary" model="ir.actions.act_window">
+            <field name="name">Equipment Value by Category</field>
+            <field name="res_model">equipment.equipment</field>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="view_equipment_value_summary"/>
+            <field name="help" type="html">
+                <p>Total equipment value by category</p>
+            </field>
+        </record>
+
+        <record id="action_equipment_warranty_expiring" model="ir.actions.act_window">
+            <field name="name">Warranty Expiring Soon</field>
+            <field name="res_model">equipment.equipment</field>
+            <field name="view_mode">graph</field>
+            <field name="domain">[('warranty_expired', '=', False)]</field>
+            <field name="context">{'search_default_filter_warranty_expiring_soon': 1}</field>
+            <field name="help" type="html">
+                <p>Equipment with warranty expiring in the next 30 days</p>
+            </field>
+        </record>
+    </data>
+</odoo>

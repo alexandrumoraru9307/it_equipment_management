@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="handover_email_template" model="mail.template">
+            <field name="name">Equipment Handover Report - Email</field>
+            <field name="model_id" ref="model_equipment_assignment" />
+            <field name="email_from">{{object.company_id.email}}</field>
+            <field name="email_to">{{object.employee_id.work_email}}</field>
+            <field name="subject">Equipment Handover Report {{object.equipment_id.name}}</field>
+            <field name="body_html" type="html">
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f5f5;">
+    <div style="background-color: white; padding: 20px; border-radius: 5px;">
+        <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">
+            Equipment Handover Report
+        </h2>
+        
+        <h3 style="color: #007bff; margin-top: 20px;">Equipment Information</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tbody>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Equipment Name:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.equipment_id.name" /></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Serial Number:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.equipment_id.serial_number or 'N/A'"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Model:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.equipment_id.model or 'N/A'"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Category:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.equipment_id.category_id.name or 'N/A'"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Value:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.equipment_id.acquisition_value"/></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: #007bff; margin-top: 20px;">Assignment Details</h3>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tbody>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Assignment Reference:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.name"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Assigned To:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.employee_id.name"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Assignment Date:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.assignment_date.strftime('%d/%m/%Y')"/></td>
+                </tr>
+                <tr>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;">Handed Over By:</td>
+                    <td style="width: 35%; background-color: #f9f9f9; padding: 10px; border-bottom: 1px solid #ddd; font-weight: bold;"><t t-out="object.handover_by_id.name or 'N/A'"/></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="color: #999; font-size: 12px; margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px;">
+            This is an automated email from the IT Equipment Management system.
+        </p>
+    </div>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

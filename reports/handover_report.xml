@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="it_equipment_management.report_equipment_handover">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h1 style="text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px;">
+                                EQUIPMENT HANDOVER / RECEIPT REPORT
+                            </h1>
+
+                            <div style="margin: 20px 0;">
+                                <h3>I. EQUIPMENT DETAILS</h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; width: 30%;"><strong>Equipment Name</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.equipment_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Serial Number</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.equipment_id.serial_number"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Model</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.equipment_id.model"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Category</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.equipment_id.category_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Acquisition Value</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-esc="doc.equipment_id.acquisition_value"/>
+                                            <t t-esc="doc.equipment_id.currency_id.symbol"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div style="margin: 20px 0;">
+                                <h3>II. ASSIGNMENT INFORMATION</h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; width: 30%;"><strong>Assignment Reference</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Assigned To</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.employee_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Employee ID</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.employee_id.identification_id"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Assignment Date</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-esc="doc.assignment_date.strftime('%d/%m/%Y')"/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="doc.return_date">
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Return Date</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-esc="doc.return_date.strftime('%d/%m/%Y')"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Handed Over By</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;"><t t-esc="doc.handover_by_id.name"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div style="margin: 20px 0;">
+                                <h3>III. EQUIPMENT CONDITION AT ASSIGNMENT</h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; width: 30%;"><strong>Condition</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-esc="dict([('excellent', 'Excellent'), ('good', 'Good'), ('fair', 'Fair'), ('poor', 'Poor')]).get(doc.equipment_condition_at_assignment, 'N/A')"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div style="margin: 20px 0;">
+                                <h3>IV. EQUIPMENT CONDITION AT RETURN</h3>
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px; width: 30%;"><strong>Condition</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-esc="dict([('excellent', 'Excellent'), ('good', 'Good'), ('fair', 'Fair'), ('poor', 'Poor')]).get(doc.equipment_condition_at_return, 'Not Returned Yet')"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 8px;"><strong>Damage Reported</strong></td>
+                                        <td style="border: 1px solid #000; padding: 8px;">
+                                            <t t-if="doc.damage_reported">Yes - <t t-esc="doc.damage_description"/></t>
+                                            <t t-else="">No</t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div style="margin: 20px 0;">
+                                <h3>V. NOTES</h3>
+                                <p style="border: 1px solid #000; padding: 10px; min-height: 60px;">
+                                    <t t-esc="doc.notes or 'N/A'"/>
+                                </p>
+                            </div>
+
+                            <div style="margin: 30px 0;">
+                                <h3>VI. SIGNATURES</h3>
+                                <table style="width: 100%; margin-top: 20px;">
+                                    <tr>
+                                        <td style="width: 50%; text-align: center;">
+                                            <p style="margin: 20px 0 10px 0;">Receiving Employee</p>
+                                            <p style="border-top: 1px solid #000; padding-top: 40px; height: 60px;">_________________________</p>
+                                            <p style="margin-top: 10px;"><small>Name &amp; Date</small></p>
+                                        </td>
+                                        <td style="width: 50%; text-align: center;">
+                                            <p style="margin: 20px 0 10px 0;">Handing Over Officer</p>
+                                            <p style="border-top: 1px solid #000; padding-top: 40px; height: 60px;">_________________________</p>
+                                            <p style="margin-top: 10px;"><small>Name &amp; Date</small></p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ccc; font-size: 11px; color: #666;">
+                                <p>
+                                    <strong>Document Generated:</strong> <t t-esc="doc.create_date.strftime('%d/%m/%Y %H:%M:%S')"/><br/>
+                                    <strong>Generated By:</strong> <t t-esc="doc.create_uid.name"/><br/>
+                                    <strong>Report ID:</strong> <t t-esc="doc.name"/>
+                                </p>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_report_equipment_handover" model="ir.actions.report">
+            <field name="name">Equipment Handover Report</field>
+            <field name="model">equipment.assignment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">it_equipment_management.report_equipment_handover</field>
+            <field name="print_report_name">'Equipment Handover - %s' % object.name</field>
+        </record>
+    </data>
+</odoo>

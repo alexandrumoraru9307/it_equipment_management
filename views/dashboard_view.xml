@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_equipment_dashboard" model="ir.ui.view">
+            <field name="name">Equipment Dashboard</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">qweb</field>
+            <field name="arch" type="xml">
+                <div class="o_dashboard">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1>Equipment Dashboard</h1>
+                        </div>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <record id="view_equipment_status_summary" model="ir.ui.view">
+            <field name="name">Equipment Status Summary</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph type="bar">
+                    <field name="status" type="row"/>
+                    <field name="id" type="measure" string="Count"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_equipment_value_summary" model="ir.ui.view">
+            <field name="name">Equipment Value by Category</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph type="bar">
+                    <field name="category_id" type="row"/>
+                    <field name="acquisition_value" type="measure"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</odoo>

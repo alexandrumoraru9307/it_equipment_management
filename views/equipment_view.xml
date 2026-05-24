@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_equipment_tree" model="ir.ui.view">
+            <field name="name">Equipment List</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="status" widget="hello_hover"/>
+                    <field name="serial_number"/>
+                    <field name="category_id"/>
+                    <field name="assigned_to_id"/>
+                    <field name="acquisition_value"/>
+                    <field name="warranty_end_date"/>
+                    <field name="warranty_expired"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_equipment_form" model="ir.ui.view">
+            <field name="name">Equipment Form</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_assign" string="Assign Equipment" type="object" class="oe_highlight" invisible="status != 'stock'"/>
+                        <button name="action_return_to_stock" string="Return to Stock" type="object" invisible="status != 'assigned'"/>
+                        <button name="action_discard" string="Discard Equipment" type="object" invisible="status == 'discarded'"/>
+                        <field name="status" widget="statusbar" options="{'clickable': False}"/>
+                    </header>
+                    <sheet>
+                        <group class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Equipment Name"/>
+                            </h1>
+                        </group>
+                        
+                        <notebook>
+                            <page string="General Information" name="general">
+                                <group>
+                                    <group string="Identification (Required)">
+                                        <field name="serial_number"/>
+                                        <field name="model"/>
+                                        <field name="category_id"/>
+                                    </group>
+                                    <group string="Warranty (Required)">
+                                        <field name="warranty_start_date"/>
+                                        <field name="warranty_months"/>
+                                        <field name="warranty_end_date"/>
+                                    </group>
+                                </group>
+
+                                <group>
+                                    <group string="Financial Information (Required)">
+                                        <field name="acquisition_date"/>
+                                        <field name="acquisition_value"/>
+                                        <field name="currency_id"/>
+                                        <field name="supplier_id"/>
+                                    </group>
+                                    <group string="Current Assignment">
+                                        <field name="assigned_to_id" readonly="1"/>
+                                        <field name="location"/>
+                                    </group>
+                                </group>
+
+                                <separator string="Image"/>
+                                <group>
+                                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                                </group>
+                            </page>
+
+                            <page string="Warranty Details" name="warranty_details">
+                                <group >
+                                    <group >
+                                        <field name="warranty_expired" widget="boolean"/>
+                                        <field name="days_until_warranty_expiry"/>
+                                        <field name="warranty_expiry_notification_sent" invisible="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Assignment History" name="assignment_history">
+                                <button name="action_view_assignments" string="View All Assignments" type="object" class="btn-primary"/>
+                                <field name="assignment_ids" readonly="1">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="employee_id"/>
+                                        <field name="assignment_date"/>
+                                        <field name="return_date"/>
+                                        <field name="status"/>
+                                        <field name="duration_days"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Status History" name="status_history">
+                                <field name="status_change_ids" readonly="1">
+                                    <list>
+                                        <field name="old_status"/>
+                                        <field name="new_status"/>
+                                        <field name="created_at"/>
+                                        <field name="changed_by_id"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Notes" name="notes">
+                                <field name="notes" placeholder="Add notes about this equipment..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_equipment_kanban" model="ir.ui.view">
+            <field name="name">Equipment Kanban</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">kanban</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="status" quick_create="false">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="serial_number"/>
+                    <field name="assigned_to_id"/>
+                    <field name="category_id"/>
+                    <field name="acquisition_value"/>
+                    <field name="warranty_end_date"/>
+                    <field name="warranty_expired"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card">
+                                <div class="oe_kanban_card_header">
+                                    <strong><field name="name"/></strong>
+                                </div>
+                                <div class="oe_kanban_card_content">
+                                    <p>
+                                        <strong>Serial:</strong> <field name="serial_number"/>
+                                    </p>
+                                    <p>
+                                        <strong>Category:</strong> <field name="category_id"/>
+                                    </p>
+                                    <p t-if="record.assigned_to_id.raw_value">
+                                        <strong>Assigned to:</strong> <field name="assigned_to_id"/>
+                                    </p>
+                                    <p>
+                                        <strong>Value:</strong> <field name="acquisition_value"/>
+                                    </p>
+                                    <p t-if="record.warranty_expired.raw_value" class="text-danger">
+                                        <strong>⚠ Warranty Expired</strong>
+                                    </p>
+                                </div>
+                                <div class="oe_kanban_card_footer">
+                                    <a type="edit">Edit</a>
+                                    <a type="delete">Delete</a>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_equipment_search" model="ir.ui.view">
+            <field name="name">Equipment Search</field>
+            <field name="model">equipment.equipment</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Equipment"/>
+                    <field name="serial_number"/>
+                    <field name="category_id"/>
+                    <field name="assigned_to_id"/>
+                    <field name="supplier_id"/>
+                    <separator/>
+                    <filter name="filter_stock" string="In Stock" domain="[('status','=','stock')]"/>
+                    <filter name="filter_assigned" string="Assigned" domain="[('status','=','assigned')]"/>
+                    <filter name="filter_discarded" string="Discarded" domain="[('status','=','discarded')]"/>
+                    <separator/>
+                    <filter name="filter_warranty_expiring_soon" string="Warranty Expiring Soon" domain="[('warranty_expired', '=', False)]"/>
+                    <filter name="filter_warranty_expired" string="Warranty Expired" domain="[('warranty_expired', '=', True)]"/>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

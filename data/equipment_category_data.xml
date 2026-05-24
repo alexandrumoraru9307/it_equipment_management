@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="equipment_category_laptop" model="equipment.category">
+            <field name="name">Laptops</field>
+            <field name="code">LAP</field>
+            <field name="description">Portable computers and notebooks</field>
+        </record>
+
+        <record id="equipment_category_desktop" model="equipment.category">
+            <field name="name">Desktop Computers</field>
+            <field name="code">DES</field>
+            <field name="description">Fixed desktop computers and workstations</field>
+        </record>
+
+        <record id="equipment_category_phone" model="equipment.category">
+            <field name="name">Mobile Phones</field>
+            <field name="code">PHN</field>
+            <field name="description">Smartphones and mobile devices</field>
+        </record>
+
+        <record id="equipment_category_tablet" model="equipment.category">
+            <field name="name">Tablets</field>
+            <field name="code">TAB</field>
+            <field name="description">Tablet computers</field>
+        </record>
+
+        <record id="equipment_category_monitor" model="equipment.category">
+            <field name="name">Monitors</field>
+            <field name="code">MON</field>
+            <field name="description">Computer displays and monitors</field>
+        </record>
+
+        <record id="equipment_category_peripherals" model="equipment.category">
+            <field name="name">Peripherals</field>
+            <field name="code">PER</field>
+            <field name="description">Keyboards, mice, printers, etc.</field>
+        </record>
+
+        <record id="equipment_category_network" model="equipment.category">
+            <field name="name">Network Equipment</field>
+            <field name="code">NET</field>
+            <field name="description">Routers, switches, access points</field>
+        </record>
+
+        <record id="equipment_category_software" model="equipment.category">
+            <field name="name">Software Licenses</field>
+            <field name="code">SFT</field>
+            <field name="description">Software and licenses</field>
+        </record>
+
+        <record id="equipment_category_other" model="equipment.category">
+            <field name="name">Other Equipment</field>
+            <field name="code">OTH</field>
+            <field name="description">Other IT equipment</field>
+        </record>
+    </data>
+</odoo>

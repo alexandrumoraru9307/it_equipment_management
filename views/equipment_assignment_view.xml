@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_equipment_assignment_tree" model="ir.ui.view">
+            <field name="name">Equipment Assignment List</field>
+            <field name="model">equipment.assignment</field>
+            <field name="type">list</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="equipment_id"/>
+                    <field name="employee_id"/>
+                    <field name="assignment_date"/>
+                    <field name="return_date"/>
+                    <field name="status"/>
+                    <field name="duration_days"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_equipment_assignment_form" model="ir.ui.view">
+            <field name="name">Equipment Assignment Form</field>
+            <field name="model">equipment.assignment</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_generate_handover_report" string="Print Handover Report" type="object" class="oe_highlight" invisible="status != 'active'"/>
+                        <button name="action_send_handover_report" string="Send Report by Email" type="object" invisible="status != 'active'"/>
+                        <button name="action_close_assignment" string="Close Assignment (Return Equipment)" type="object" class="oe_highlight" invisible="status != 'active'"/>
+                        <field name="status" widget="statusbar" options="{'clickable': False}" invisible="id == False"/>
+                    </header>
+                    <sheet>
+                        <group col="2">
+                            <group string="Assignment Details">
+                                <field name="equipment_id" readonly="1" required="1"/>
+                                <field name="employee_id" required="1"/>
+                                <field name="assignment_date" required="1"/>
+                                <field name="company_id"/>
+                                <field name="handover_by_id" readonly="1"/>
+                            </group>
+                            <group string="Initial Condition">
+                                <field name="equipment_condition_at_assignment"/>
+                                <field name="notes" placeholder="Assignment notes..."/>
+                            </group>
+                        </group>
+
+                        <separator string="Return Information"/>
+                        <group col="2">
+                            <group string="Reception Details">
+                                <field name="return_date"/>
+                                <field name="equipment_condition_at_return"/>
+                                <field name="damage_reported"/>
+                                <field name="damage_description" placeholder="Describe any damage..." invisible="status != 'closed'"/>
+                                <field name="return_notes" placeholder="Return notes..."/>
+                            </group>
+                            <group string="Return Reception">
+                                <field name="return_receiving_signature" widget="image" nolabel="1" class="oe_avatar"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_equipment_assignment_search" model="ir.ui.view">
+            <field name="name">Equipment Assignment Search</field>
+            <field name="model">equipment.assignment</field>
+            <field name="type">search</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="equipment_id"/>
+                    <field name="employee_id"/>
+                    <separator/>
+                    <filter name="filter_active" string="Active" domain="[('status','=','active')]"/>
+                    <filter name="filter_closed" string="Closed" domain="[('status','=','closed')]"/>
+                    <separator/>
+                    <filter name="filter_with_damage" string="With Damage Reported" domain="[('damage_reported','=',True)]"/>
+                </search>
+            </field>
+        </record>
+    </data>
+</odoo>

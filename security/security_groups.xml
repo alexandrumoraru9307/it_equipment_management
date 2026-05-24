@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="group_equipment_employee" model="res.groups">
+            <field name="name">Equipment - Employee</field>
+            <field name="comment">Can view their assigned equipment only</field>
+        </record>
+
+        <record id="group_equipment_it_manager" model="res.groups">
+            <field name="name">Equipment - IT Manager</field>
+            <field name="comment">Full access to equipment management</field>
+            <field name="implied_ids" eval="[(4, ref('it_equipment_management.group_equipment_employee'))]"/>
+        </record>
+
+        <record id="group_equipment_hr" model="res.groups">
+            <field name="name">Equipment - HR Manager</field>
+            <field name="comment">Can manage employee assignments</field>
+            <field name="implied_ids" eval="[(4, ref('it_equipment_management.group_equipment_employee'))]"/>
+        </record>
+
+        <record id="group_equipment_admin" model="res.groups">
+            <field name="name">Equipment - Administrator</field>
+            <field name="comment">Full administrator access to equipment</field>
+            <field name="implied_ids" eval="[(4, ref('it_equipment_management.group_equipment_it_manager')), (4, ref('it_equipment_management.group_equipment_hr'))]"/>
+        </record>
+    </data>
+</odoo>

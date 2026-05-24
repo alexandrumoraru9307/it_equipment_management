@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="equipment_warranty_expiry_email_template" model="mail.template">
+            <field name="name">Equipment Warranty Expiry Notification</field>
+            <field name="model_id" ref="model_equipment_equipment"/>
+            <field name="email_from">{{object.assigned_to_id.email}}</field>
+            <field name="subject">Equipment Warranty Expiring Soon - {{object.name}}</field>
+            <field name="email_to">{{object.assigned_to_id.email}}</field>
+            <field name="body_html" type="html">
+<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f5f5;">
+    <div style="background-color: white; padding: 20px; border-radius: 5px;">
+        <h2 style="color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">
+            Warranty Expiry Notification
+        </h2>
+        
+        <p style="color: #666; margin-bottom: 20px;">
+            This is a reminder that the warranty for the following equipment will expire soon:
+        </p>
+
+        <div style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid #ffc107; margin-bottom: 20px;">
+            <p><strong>Equipment Name:</strong> <t t-out="object.name"/></p>
+            <p><strong>Serial Number:</strong> <t t-out="object.serial_number"/></p>
+            <p><strong>Model:</strong> <t t-out="object.model"/></p>
+            <p><strong>Category:</strong> <t t-out="object.category_id.name"/></p>
+            <p><strong>Warranty Start Date:</strong> <t t-out="object.warranty_start_date.strftime('%d/%m/%Y')"/></p>
+            <p><strong>Warranty End Date:</strong> <t t-out="object.warranty_end_date.strftime('%d/%m/%Y')"/></p>
+            <p><strong>Days Until Expiry:</strong> <span style="color: #ff6b6b; font-weight: bold;"><t t-out="object.days_until_warranty_expiry"/></span> days</p>
+        </div>
+
+        <div style="background-color: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin-bottom: 20px;">
+            <p style="color: #856404; margin: 0;">
+                <strong>⚠ Action Required:</strong> Please contact the equipment supplier to arrange warranty renewal or replacement before the warranty expires.
+            </p>
+        </div>
+
+        <p style="color: #666; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 20px;">
+            <strong>Current Equipment Status:</strong> <t t-out="object.status"/><br/>
+            <strong>Assigned To:</strong> <t t-out="object.assigned_to_id.name if object.assigned_to_id else 'Not assigned'"/><br/>
+            <strong>Supplier:</strong> <t t-out="object.supplier_id.name if object.supplier_id else 'Not specified'"/>
+        </p>
+
+        <p style="color: #999; font-size: 12px; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 10px;">
+            This is an automated notification from the IT Equipment Management system.<br/>
+            Please do not reply to this email.
+        </p>
+    </div>
+</div>
+            </field>
+            
+        </record>
+    </data>
+</odoo>

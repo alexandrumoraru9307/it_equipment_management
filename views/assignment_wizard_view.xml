@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Equipment Assignment Wizard Form View -->
+        <record id="view_equipment_assignment_wizard_form" model="ir.ui.view">
+            <field name="name">Assign Equipment Wizard</field>
+            <field name="model">equipment.assignment.wizard</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group col="2">
+                            <group string="Equipment &amp; Employee">
+                                <field name="equipment_id"/>
+                                <field name="employee_id" required="1"/>
+                                <field name="assignment_date" required="1"/>
+                            </group>
+                            <group string="Condition &amp; Notes">
+                                <field name="equipment_condition_at_assignment"/>
+                                <field name="notes" placeholder="Add any notes about this assignment..."/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_assign" string="Assign" type="object" class="oe_highlight"/>
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Wizard Action -->
+        <record id="action_equipment_assignment_wizard" model="ir.actions.act_window">
+            <field name="name">Assign Equipment</field>
+            <field name="res_model">equipment.assignment.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="binding_view_types">form</field>
+        </record>
+    </data>
+</odoo>

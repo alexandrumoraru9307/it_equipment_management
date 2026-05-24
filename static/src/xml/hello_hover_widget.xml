@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="it_equipment_management.HelloHoverWidget">
+            <div class="equipment-status-widget"
+                t-att-class="'status-' + (statusValue || 'stock')"
+                t-on-click="openStatusHistory"
+                t-on-mouseenter="onHover">
+
+                <i t-att-class="'fa ' + currentStatusConfig.icon"/>
+                <span t-esc="currentStatusConfig.label"/>
+            </div>
+    </t>
+
+    <t t-name="it_equipment_management.StatusHistoryDialog">
+ <Dialog title="props.title" bodyClass="'status-dialog'">
+        <div class="status-history-dialog">
+
+                <t t-if="props.statusChanges">
+                    <t t-if="props.statusChanges.length">
+
+                    <div class="status-history-timeline">
+
+                        <t t-foreach="props.statusChanges" t-as="change" t-key="change.id">
+
+                            <div class="status-history-item" t-att-class="change.new_status">
+
+                                <div class="status-history-content">
+
+                                    <div class="status-label">
+                                        <i t-att-class="'fa ' + this.getStatusIcon(change.new_status)"/>
+                                        <t t-esc="this.statusLabels[change.new_status] || change.new_status"/>
+                                    </div>
+
+                                    <div class="status-date">
+                                        Date: 
+                                        <t t-esc="change.created_at"/>
+                                    </div>
+
+                                    <div class="status-user" t-if="change.changed_by">
+                                        Changed by:
+                                        <t t-esc="change.changed_by"/>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </t>
+                    </div>
+                    </t>
+
+                    <t t-else="">
+                        <div class="status-history-empty">
+                            <i class="fa fa-info-circle"/>
+                            <p>No status changes recorded yet.</p>
+                        </div>
+                    </t>
+
+                </t>
+
+                <t t-else="">
+                    <div class="status-history-empty">
+                        <i class="fa fa-info-circle"/>
+                        <p>No status changes recorded yet.</p>
+                    </div>
+                </t>
+
+            </div>
+            </Dialog>
+    </t>
+</templates>
+

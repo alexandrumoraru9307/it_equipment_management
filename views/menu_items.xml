@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_it_equipment_root" name="IT Equipment" sequence="80"/>
+
+        <menuitem id="menu_equipment_management" name="Management" parent="menu_it_equipment_root" 
+                  action="it_equipment_management.action_equipment" sequence="10"/>
+        
+        <menuitem id="menu_equipment" name="Equipment" parent="menu_equipment_management" 
+                  action="it_equipment_management.action_equipment" sequence="1"/>
+        <menuitem id="menu_equipment_category" name="Categories" parent="menu_equipment_management" 
+                  action="it_equipment_management.action_equipment_category" sequence="2"/>
+        <menuitem id="menu_equipment_assignment" name="Assignments" parent="menu_equipment_management" 
+                  action="it_equipment_management.action_equipment_assignment" sequence="3"/>
+
+        <menuitem id="menu_equipment_reports" name="Reports &amp; Analytics" parent="menu_it_equipment_root" 
+                  action="it_equipment_management.action_equipment_dashboard" sequence="20"/>
+        
+        <menuitem id="menu_equipment_dashboard" name="Dashboard" parent="menu_equipment_reports" 
+                  action="it_equipment_management.action_equipment_dashboard" sequence="1"/>
+        <menuitem id="menu_equipment_status_summary" name="Status Summary" parent="menu_equipment_reports" 
+                  action="it_equipment_management.action_equipment_status_summary" sequence="2"/>
+        <menuitem id="menu_equipment_value_summary" name="Value by Category" parent="menu_equipment_reports" 
+                  action="it_equipment_management.action_equipment_value_summary" sequence="3"/>
+        <menuitem id="menu_equipment_warranty_expiring" name="Warranty Expiring Soon" parent="menu_equipment_reports" 
+                  action="it_equipment_management.action_equipment_warranty_expiring" sequence="4"/>
+
+        <menuitem id="menu_equipment_config" name="Configuration" parent="menu_it_equipment_root" sequence="30"/>
+        
+        <menuitem id="menu_equipment_settings" name="Settings" parent="menu_equipment_config" 
+                  action="base.action_res_users" sequence="1"/>
+    </data>
+</odoo>

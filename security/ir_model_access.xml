@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="access_equipment_category_employee" model="ir.model.access">
+            <field name="name">Equipment Category - Employee</field>
+            <field name="model_id" ref="model_equipment_category"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_employee"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_category_it_manager" model="ir.model.access">
+            <field name="name">Equipment Category - IT Manager</field>
+            <field name="model_id" ref="model_equipment_category"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_it_manager"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_employee" model="ir.model.access">
+            <field name="name">Equipment - Employee</field>
+            <field name="model_id" ref="model_equipment_equipment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_employee"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_hr_manager" model="ir.model.access">
+            <field name="name">Equipment - HR Manager</field>
+            <field name="model_id" ref="model_equipment_equipment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_hr"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_it_manager" model="ir.model.access">
+            <field name="name">Equipment - IT Manager</field>
+            <field name="model_id" ref="model_equipment_equipment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_it_manager"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_assignment_employee" model="ir.model.access">
+            <field name="name">Equipment Assignment - Employee</field>
+            <field name="model_id" ref="model_equipment_assignment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_employee"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_assignment_hr_manager" model="ir.model.access">
+            <field name="name">Equipment Assignment - HR Manager</field>
+            <field name="model_id" ref="model_equipment_assignment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_hr"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_assignment_it_manager" model="ir.model.access">
+            <field name="name">Equipment Assignment - IT Manager</field>
+            <field name="model_id" ref="model_equipment_assignment"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_it_manager"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_assignment_wizard_employee" model="ir.model.access">
+            <field name="name">Equipment Assignment Wizard - Employee</field>
+            <field name="model_id" ref="model_equipment_assignment_wizard"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_employee"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_assignment_wizard_hr_manager" model="ir.model.access">
+            <field name="name">Equipment Assignment Wizard - HR Manager</field>
+            <field name="model_id" ref="model_equipment_assignment_wizard"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_hr"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_assignment_wizard_it_manager" model="ir.model.access">
+            <field name="name">Equipment Assignment Wizard - IT Manager</field>
+            <field name="model_id" ref="model_equipment_assignment_wizard"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_it_manager"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <record id="access_equipment_status_change_employee" model="ir.model.access">
+            <field name="name">Equipment Status Change - Employee</field>
+            <field name="model_id" ref="model_equipment_status_change"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_employee"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_status_change_hr_manager" model="ir.model.access">
+            <field name="name">Equipment Status Change - HR Manager</field>
+            <field name="model_id" ref="model_equipment_status_change"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_hr"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <record id="access_equipment_status_change_it_manager" model="ir.model.access">
+            <field name="name">Equipment Status Change - IT Manager</field>
+            <field name="model_id" ref="model_equipment_status_change"/>
+            <field name="group_id" ref="it_equipment_management.group_equipment_it_manager"/>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+    </data>
+</odoo>
